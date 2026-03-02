@@ -1,0 +1,9 @@
+# @package _global_
+# Lightweight nanoprofam example preset.
+
+model:
+  _target_: src.nanoprofam.models.llama.NanoProFamLlamaLitModule
+  optimizer: adamw
+  compile_model: false
+  fp8_recipe: off
+
