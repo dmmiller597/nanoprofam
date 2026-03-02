@@ -56,6 +56,7 @@ def load_checkpoint(checkpoint_dir, **kwargs):
     checkpoint = torch.load(
         checkpoint_path,
         map_location="cpu",
+        weights_only=False,
     )["state_dict"]
     model = hydra.utils.instantiate(cfg.model, tokenizer=tokenizer)
     model.load_state_dict(checkpoint)

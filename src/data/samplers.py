@@ -75,8 +75,8 @@ class MaxTokensDynamicBatchSampler(BatchSampler):
                 if len(batch) >= self.batch_size:
                     yield batch
                     batch = []
-                if batch:
-                    yield batch
+            if batch:
+                yield batch
 
     def __len__(self):
         """
