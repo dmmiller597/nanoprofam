@@ -1,9 +1,27 @@
 # @package _global_
-# Lightweight nanoprofam example preset.
+# Preset: lightweight nanoprofam example dataset run.
+defaults:
+  - override /data: train_example
+
+task_name: train
+experiment_group: nanoprofam_example
+tags:
+  - ${experiment_group}
 
 model:
   _target_: src.nanoprofam.models.llama.NanoProFamLlamaLitModule
   optimizer: adamw
   compile_model: false
   fp8_recipe: off
+
+trainer:
+  devices: 1
+  accumulate_grad_batches: 1
+  check_val_every_n_epoch: 1
+  max_epochs: 10
+  limit_val_batches: 10
+  val_check_interval: null
+
+paths:
+  data_dir: ${paths.root_dir}/data/train_example
 

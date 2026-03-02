@@ -1,6 +1,6 @@
 """Nanoprofam model exports."""
 
-from src.nanoprofam.models.llama import NanoProFamLlamaLitModule
+from .llama import NanoProFamLlamaLitModule
 
 __all__ = ["NanoProFamLlamaLitModule"]
 

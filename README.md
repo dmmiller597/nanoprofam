@@ -13,6 +13,32 @@
 
 ProFam is built using the **PyTorch Lightning** framework and uses hydra for configuration management.
 
+## Nanoprofam competition workflow
+
+This repo now includes a competition-oriented `nanoprofam` flow modeled after
+nanochat speedrun structure:
+
+- Leaderboard contract: `docs/LEADERBOARD.md`
+- Canonical 24h script: `runs/protein_speedrun_24h.sh`
+- Unified scorecard evaluator: `scripts/eval_profam.py`
+- Report layer: `src/nanoprofam/report.py`
+- Packaging notes: `docs/PACKAGING.md`
+
+Canonical run:
+
+```bash
+NANO_PROFAM_DATA_DIR=/path/to/ProFam-atlas \
+bash runs/protein_speedrun_24h.sh
+```
+
+Scaling and performance workflows:
+
+```bash
+bash runs/protein_miniseries.sh
+bash runs/protein_scaling_laws.sh
+bash runs/benchmark_throughput.sh
+```
+
 ## Quickstart
 
 ### Installation (recommended: `uv`)

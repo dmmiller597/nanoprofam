@@ -5,8 +5,8 @@ from typing import Any, Dict
 import torch
 from transformers.optimization import get_scheduler
 
-from src.models.base import BaseFamilyLitModule
-from src.utils import RankedLogger
+from src.models.base import BaseFamilyLitModule, load_checkpoint
+from src.nanoprofam.utils import RankedLogger
 
 log = RankedLogger(__name__, rank_zero_only=True)
 

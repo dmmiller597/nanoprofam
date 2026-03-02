@@ -1,0 +1,48 @@
+# @package _global_
+# Canonical 24h-on-1x-A100 cramming preset.
+
+task_name: train
+experiment_group: nanoprofam_cram24h
+tags:
+  - nanoprofam
+  - cram24h
+  - a100
+
+seed: 1337
+
+model:
+  _target_: src.nanoprofam.models.llama.NanoProFamLlamaLitModule
+  optimizer: adamw
+  compile_model: false
+  fp8_recipe: off
+  scheduler_name: cosine_with_min_lr
+  num_warmup_steps: 1000
+  num_training_steps: 350000
+  config:
+    max_position_embeddings: 8192
+    scoring_max_tokens: 128000
+    attn_implementation: flash_attention_2
+
+data:
+  batch_size: 1
+  pack_to_max_tokens: 52000
+  num_workers: 16
+  prefetch_factor: 2
+
+trainer:
+  accelerator: gpu
+  devices: 1
+  strategy: auto
+  precision: bf16-true
+  max_steps: -1
+  max_epochs: 100000
+  min_epochs: 1
+  check_val_every_n_epoch: 1
+  val_check_interval: 50000
+  tokens_per_document: 52000
+  accumulate_grad_batches: 2
+
+extra_callbacks:
+  wall_clock_budget:
+    _target_: src.nanoprofam.utils.callbacks.WallClockBudgetCallback
+    max_hours: 24.0

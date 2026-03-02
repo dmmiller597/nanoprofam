@@ -1,0 +1,37 @@
+name: Performance Matrix
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * *"
+
+jobs:
+  perf-matrix:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install CPU dependencies
+        run: |
+          uv pip install -r requirements-cpu.txt --system
+
+      - name: Run performance matrix
+        run: |
+          uv run python scripts/perf_matrix.py --device cpu --output-json artifacts/perf_matrix.json
+
+      - name: Upload matrix artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-matrix
+          path: artifacts/perf_matrix.json

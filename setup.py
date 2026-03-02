@@ -5,10 +5,10 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
-    name="profam",
+    name="nanoprofam",
     version="0.1.0",
-    description="Protein family language models",
-    url="https://github.com/alex-hh/profam",
+    description="Protein family language models with competition harness",
+    url="https://github.com/dmmiller597/nanoprofam",
     long_description=long_description,
     long_description_content_type="text/markdown",
     install_requires=[
@@ -25,8 +25,7 @@ setup(
     packages=find_packages(),
     entry_points={
         "console_scripts": [
-            "train_command = src.train:main",
-            "eval_command = src.eval:main",
+            "nanoprofam_train = src.nanoprofam.train:main",
         ]
     },
 )

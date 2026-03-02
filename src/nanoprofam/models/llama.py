@@ -2,7 +2,7 @@ from typing import Optional
 
 from transformers import LlamaConfig, LlamaForCausalLM, PreTrainedTokenizerFast
 
-from src.nanoprofam.models.base import NanoProFamBaseLitModule
+from .base import NanoProFamBaseLitModule
 
 
 class NanoProFamLlamaLitModule(NanoProFamBaseLitModule):

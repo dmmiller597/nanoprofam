@@ -2,5 +2,5 @@
 set -euo pipefail
 
 # Unified nanoprofam evaluation runner.
-python scripts/eval_profam.py "$@"
+uv run python scripts/eval_profam.py "$@"
 
