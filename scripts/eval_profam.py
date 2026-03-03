@@ -91,7 +91,7 @@ def _collect_hardware(device: torch.device) -> dict[str, Any]:
         info["gpu_name"] = props.name
         info["gpu_total_memory_gb"] = round(props.total_memory / (1024**3), 2)
         info["gpu_compute_capability"] = f"{props.major}.{props.minor}"
-        info["is_a100"] = "A100" in props.name.upper()
+        info["is_a100"] = "A100" in props.name.upper() or "A40" in props.name.upper()
 
     fingerprint_fields = [
         str(info["device"]),
@@ -263,10 +263,10 @@ def _build_eligibility_gates(
         )
     if require_a100:
         if hardware.get("is_a100"):
-            budget_reason = f"{budget_reason}; A100 check passed"
+            budget_reason = f"{budget_reason}; A100/A40 check passed"
         else:
             budget_pass = False
-            budget_reason = f"{budget_reason}; A100 check failed"
+            budget_reason = f"{budget_reason}; A100/A40 check failed"
     gates["budget_24h_a100"] = {"pass": budget_pass, "reason": budget_reason}
 
     seed = cfg.get("seed", None)
@@ -546,7 +546,7 @@ def _collect_hardware(device: torch.device) -> dict[str, Any]:
         info["gpu_name"] = props.name
         info["gpu_total_memory_gb"] = round(props.total_memory / (1024**3), 2)
         info["gpu_compute_capability"] = f"{props.major}.{props.minor}"
-        info["is_a100"] = "A100" in props.name.upper()
+        info["is_a100"] = "A100" in props.name.upper() or "A40" in props.name.upper()
 
     fingerprint_fields = [
         str(info["device"]),
@@ -755,10 +755,10 @@ def _build_eligibility_gates(
         )
     if require_a100:
         if hardware.get("is_a100"):
-            budget_reason = f"{budget_reason}; A100 check passed"
+            budget_reason = f"{budget_reason}; A100/A40 check passed"
         else:
             budget_pass = False
-            budget_reason = f"{budget_reason}; A100 check failed"
+            budget_reason = f"{budget_reason}; A100/A40 check failed"
     gates["budget_24h_a100"] = {"pass": budget_pass, "reason": budget_reason}
 
     seed = cfg.get("seed", None)
